@@ -13,7 +13,7 @@ All sensory data stays on the device. Backups are disabled (see [Privacy](#priva
 - **Safe Space Quick Settings tile:** one tap from the notification shade to Emergency Calm. The tile lights up and shows "High risk" when the predicted risk is High or Critical.
 - **History and export:** browse past events and export them as CSV.
 - **Proactive alerts:** an hourly check can post a gentle heads-up when the current time slot is usually risky.
-- **Caregiver mode:** PIN-protected dashboard to add patients and review their history and patterns.
+- **Caregiver mode:** PIN-protected dashboard to add patients and review their history and patterns. The 4-digit PIN is stored as a salted PBKDF2 hash, and 5 wrong tries lock the dashboard for 30 seconds, doubling each time up to 15 minutes. The lock survives closing the app.
 - **AI insights (optional):** "Explain my patterns" and "What to do now" use the Groq API and need an API key.
 
 ## Requirements

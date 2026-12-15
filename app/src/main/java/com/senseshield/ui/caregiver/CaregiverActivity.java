@@ -24,6 +24,7 @@ import com.senseshield.models.SensoryProfile;
 import com.senseshield.models.User;
 import com.senseshield.utils.AppConstants;
 import com.senseshield.utils.PinHashUtils;
+import com.senseshield.utils.PinLockout;
 import com.senseshield.utils.UiClickUtils;
 
 import java.text.SimpleDateFormat;
@@ -170,6 +171,9 @@ public class CaregiverActivity extends AppCompatActivity {
 
     /** PIN entry dialog — shown when a PIN is already set. */
     private void showPinEntryDialog(boolean showError) {
+        long lockedMs = PinLockout.remainingLockMs(this, currentUserId);
+        if (lockedMs > 0) { showLockedDialog(lockedMs); return; }
+
         EditText pinInput = buildPinEditText();
         String message = showError
                 ? "Incorrect PIN. Please try again."
@@ -181,12 +185,30 @@ public class CaregiverActivity extends AppCompatActivity {
                 .setPositiveButton("Unlock", (d, w) -> {
                     String pin = pinInput.getText().toString().trim();
                     if (PinHashUtils.verify(pin, currentUser.getCaregiverPinHash())) {
+                        PinLockout.reset(this, currentUserId);
+                        // Silently upgrade PINs saved with the old unsalted SHA-256 format.
+                        if (PinHashUtils.needsUpgrade(currentUser.getCaregiverPinHash())) {
+                            savePin(pin);
+                        }
                         unlockDashboard();
                     } else {
-                        showPinEntryDialog(true);
+                        long lockMs = PinLockout.recordFailure(this, currentUserId);
+                        if (lockMs > 0) showLockedDialog(lockMs);
+                        else            showPinEntryDialog(true);
                     }
                 })
                 .setNegativeButton("Cancel", (d, w) -> finish())
+                .setCancelable(false)
+                .show();
+    }
+
+    /** Shown instead of the PIN prompt while guessing is throttled. */
+    private void showLockedDialog(long remainingMs) {
+        new MaterialAlertDialogBuilder(this, SenseShieldApp.getDialogThemeResId(this))
+                .setTitle("Too many attempts")
+                .setMessage("Please wait " + PinLockout.formatWait(remainingMs)
+                        + " before trying again.")
+                .setPositiveButton("OK", (d, w) -> finish())
                 .setCancelable(false)
                 .show();
     }
