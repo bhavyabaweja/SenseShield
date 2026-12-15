@@ -1,4 +1,4 @@
-package com.example.myapplication;
+package com.senseshield;
 
 import android.content.Context;
 

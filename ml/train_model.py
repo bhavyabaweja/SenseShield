@@ -4,13 +4,13 @@ SenseShield+ — Sensory Overload Risk Model — Training Script
 Generates a research-grounded synthetic dataset, trains a small neural network,
 and exports a TFLite model ready for on-device inference.
 
-HOW TO RUN:
-    pip install tensorflow scikit-learn numpy pandas
+HOW TO RUN (from the ml/ folder):
+    pip install -r requirements.txt
     python train_model.py
 
-OUTPUT (copy both files into your Android project):
-    sensory_overload_model.tflite  →  app/src/main/assets/
-    model_metadata.json            →  app/src/main/assets/
+OUTPUT (copy both files into the Android app, replacing the bundled ones):
+    sensory_overload_model.tflite  →  ../app/src/main/assets/
+    model_metadata.json            →  ../app/src/main/assets/
 
 Research sources encoded in the synthetic generator:
   [1] Marco et al. (2011) - Sensory processing in autism: a review of neurophysiologic findings
@@ -34,7 +34,7 @@ try:
     print(f"TensorFlow {tf.__version__}  |  NumPy {np.__version__}")
 except ImportError as e:
     print(f"\nMissing dependency: {e}")
-    print("Run:  pip install tensorflow scikit-learn numpy pandas\n")
+    print("Run:  pip install -r requirements.txt\n")
     sys.exit(1)
 
 np.random.seed(42)
@@ -386,6 +386,6 @@ if __name__ == "__main__":
     print("\n" + "=" * 62)
     print("  ALL DONE")
     print("  Copy both output files into your Android project:")
-    print("    sensory_overload_model.tflite  →  app/src/main/assets/")
-    print("    model_metadata.json            →  app/src/main/assets/")
+    print("    sensory_overload_model.tflite  →  ../app/src/main/assets/")
+    print("    model_metadata.json            →  ../app/src/main/assets/")
     print("=" * 62)
