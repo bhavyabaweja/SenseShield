@@ -167,7 +167,8 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.EventVie
                 case "SMELL":
                     return "Strong smell";
 
-                case "CHANGE":
+                case AppConstants.TRIGGER_CHANGE:   // "SUDDEN_CHANGE"
+                case "CHANGE":                      // legacy alias
                     return "Sudden change";
 
                 default:
